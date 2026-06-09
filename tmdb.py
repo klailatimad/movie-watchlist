@@ -1,4 +1,5 @@
 import os
+from urllib import response
 import requests
 import streamlit as st
 from dotenv import load_dotenv
@@ -20,8 +21,10 @@ def search_movie(movie_name):
     }
 
     response = requests.get(url, params=params)
-    response.raise_for_status()
+    if response.status_code == 401:
+        raise Exception("TMDB API key is missing or invalid. Check Streamlit Cloud secrets.")
 
+    response.raise_for_status()
     results = response.json().get("results", [])
 
     if not results:
